@@ -19,6 +19,10 @@ on post-fs
     mount none /vendor/firmware_mnt/image/bdwlan_hanoip_ipa.bin /vendor/firmware_mnt/image/bdwlan.bin bind
 
 on boot
+   # DT2W
+   chown system system /sys/class/sensors/dt-gesture/enable
+   chmod 0660 /sys/class/sensors/dt-gesture/enable
+
    # change permission for capsensor
    chown system system /sys/class/capsense/reset
    chown system system /sys/class/capsense/int_state
