@@ -477,6 +477,7 @@
 
     <path name="deep-buffer-playback speaker">
         <ctl name="SEC_MI2S_RX Audio Mixer MultiMedia1" value="1" />
+        <ctl name="RX_CDC_DMA_RX_0 Audio Mixer MultiMedia1" value="1" />
     </path>
 
     <path name="deep-buffer-playback handset">
@@ -581,6 +582,7 @@
 
     <path name="low-latency-playback speaker">
         <ctl name="SEC_MI2S_RX Audio Mixer MultiMedia5" value="1" />
+        <ctl name="RX_CDC_DMA_RX_0 Audio Mixer MultiMedia5" value="1" />
     </path>
 
     <path name="low-latency-playback handset">
@@ -693,6 +695,7 @@
 
     <path name="compress-offload-playback speaker">
         <ctl name="SEC_MI2S_RX Audio Mixer MultiMedia4" value="1" />
+        <ctl name="RX_CDC_DMA_RX_0 Audio Mixer MultiMedia4" value="1" />
     </path>
 
     <path name="compress-offload-playback handset">
@@ -1401,6 +1404,17 @@
     </path>
 
     <path name="speaker">
+        <ctl name="RX_MACRO RX0 MUX" value="AIF1_PB" />
+        <ctl name="RX_CDC_DMA_RX_0 Channels" value="One" />
+        <ctl name="RX INT0_1 MIX1 INP0" value="RX0" />
+        <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
+        <ctl name="EAR_RDAC Switch" value="1" />
+        <ctl name="RDAC3_MUX" value="RX1" />
+        <ctl name="RX_EAR Mode" value="ON" />
+        <ctl name="EAR PA GAIN" value="G_4P5_DB" />
+        <ctl name="RX_RX0 Digital Volume" value="84" />
+        <ctl name="RX_Softclip Enable" value="1" />
+        <ctl name="RX_COMP1 Switch" value="0" />
     </path>
 
     <path name="speaker-mono">
@@ -1453,6 +1467,10 @@
         <ctl name="EAR_RDAC Switch" value="1" />
         <ctl name="RDAC3_MUX" value="RX1" />
         <ctl name="RX_EAR Mode" value="ON" />
+        <ctl name="EAR PA GAIN" value="G_6_DB" />
+        <ctl name="RX_RX0 Digital Volume" value="84" />
+        <ctl name="RX_Softclip Enable" value="0" />
+        <ctl name="RX_COMP1 Switch" value="0" />
     </path>
 
     <path name="handset-mic">
