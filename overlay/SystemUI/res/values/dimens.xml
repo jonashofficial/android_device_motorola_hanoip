@@ -19,4 +19,13 @@
     <!-- Margin on the left side of the carrier text on Keyguard -->
     <dimen name="keyguard_carrier_text_margin">15dp</dimen>
 
+
+    <!-- Background blur radius optimization for smooth 120Hz/90Hz rendering on Adreno 618 -->
+    <dimen name="max_window_blur_radius">10dp</dimen>
+    <dimen name="max_shade_content_blur_radius">10dp</dimen>
+    <dimen name="max_shade_window_blur_radius">15dp</dimen>
+    <dimen name="bottomsheet_blur_radius">15dp</dimen>
+    <dimen name="volume_dialog_background_surface_blur_radius">15dp</dimen>
+    <dimen name="notification_background_blur_radius">15dp</dimen>
+    <dimen name="global_actions_blur_radius">18dp</dimen>
 </resources>

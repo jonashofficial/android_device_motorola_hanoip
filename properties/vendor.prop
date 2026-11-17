@@ -80,7 +80,7 @@ vendor.display.disable_excl_rect_partial_fb=1
 vendor.display.disable_hw_recovery_dump=1
 vendor.display.disable_offline_rotator=1
 vendor.display.disable_scaler=0
-vendor.display.enable_optimize_refresh=1
+vendor.display.enable_optimize_refresh=0
 vendor.display.enable_posted_start_dyn=0
 vendor.display.idle_time=0
 vendor.display.use_smooth_motion=1
@@ -90,10 +90,10 @@ persist.vendor.overlay.izat.optin=rro
 
 # Graphics
 debug.mdpcomp.logs=0
-debug.sf.auto_latch_unsignaled=0
+debug.sf.auto_latch_unsignaled=1
 debug.sf.disable_client_composition_cache=0
 debug.sf.enable_adpf_cpu_hint=true
-debug.sf.enable_gl_backpressure=1
+debug.sf.enable_gl_backpressure=0
 debug.sf.enable_hwc_vds=0
 debug.sf.latch_unsignaled=1
 persist.demo.hdmirotationlock=false
@@ -190,9 +190,10 @@ ro.vendor.use_data_netmgrd=true
 
 # Refresh Rate
 ro.surface_flinger.set_display_power_timer_ms=1000
-ro.surface_flinger.set_idle_timer_ms=80
-ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.set_idle_timer_ms=400
+ro.surface_flinger.set_touch_timer_ms=400
 ro.surface_flinger.supports_background_blur=1
+persist.sys.sf.gb_scale=0.08
 ro.surface_flinger.game_default_frame_rate_override=120
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 
@@ -203,7 +204,7 @@ persist.vendor.sensors.odl.adsp=true
 ro.vendor.sensors.mot_ltv=true
 
 # SurfaceFlinger
-ro.surface_flinger.enable_frame_rate_override=false
+ro.surface_flinger.enable_frame_rate_override=true
 ro.surface_flinger.has_HDR_display=true
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.protected_contents=true

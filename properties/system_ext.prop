@@ -10,5 +10,6 @@ persist.sys.fflag.override.settings_provider_model=false
 persist.vendor.data.mode=concurrent
 ro.telephony.default_network=9,9
 
+
 # SystemUI
 persist.sysui.disableBlur=false
