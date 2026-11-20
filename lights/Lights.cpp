@@ -43,6 +43,10 @@ inline bool WriteToFile(const std::string& path, T content) {
     return ::android::base::WriteStringToFile(std::to_string(content), path);
 }
 
+inline bool WriteToFile(const std::string& path, const std::string& content) {
+    return ::android::base::WriteStringToFile(content, path);
+}
+
 uint32_t RgbaToBrightness(uint32_t color) {
     // Extract brightness from AARRGGBB.
     uint32_t alpha = (color >> 24) & 0xFF;
@@ -69,14 +73,20 @@ inline bool IsLit(uint32_t color) {
 void ApplyNotificationState(const HwLightState& state) {
     auto brightness = RgbaToBrightness(state.color);
 
-    // Turn off the leds (initially)
+    // Stop any active breathing first so kernel driver applies new brightness/mode cleanly
     WriteToFile(CHARGING_ATTR(breath), 0);
+
+    if (brightness == 0) {
+        WriteToFile(CHARGING_ATTR(brightness), 0);
+        return;
+    }
+
+    // Always set brightness first because leds-qti-tri-led breath_store reads cdev.brightness
+    WriteToFile(CHARGING_ATTR(brightness), brightness);
+
     if (state.flashMode == FlashMode::TIMED && state.flashOnMs > 0 && state.flashOffMs > 0) {
-        WriteToFile(CHARGING_ATTR(delay_on), state.flashOnMs);
-        WriteToFile(CHARGING_ATTR(delay_off), state.flashOffMs);
+        WriteToFile(CHARGING_ATTR(breath_pattern), "1200 300 1200 1200");
         WriteToFile(CHARGING_ATTR(breath), 1);
-    } else {
-        WriteToFile(CHARGING_ATTR(brightness), brightness);
     }
 }
 

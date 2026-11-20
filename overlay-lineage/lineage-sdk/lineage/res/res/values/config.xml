@@ -56,4 +56,11 @@
     <!-- Proximity check on screen wake -->
     <bool name="config_proximityCheckOnWake">true</bool>
     <bool name="config_proximityCheckOnWakeEnabledByDefault">true</bool>
+
+    <!-- Device light capabilities:
+         LIGHTS_ADJUSTABLE_NOTIFICATION_LED_BRIGHTNESS (32) |
+         LIGHTS_BATTERY_LED (64) |
+         LIGHTS_ADJUSTABLE_BATTERY_LED_BRIGHTNESS (128) |
+         LIGHTS_BREATHING_LED (256) = 480 -->
+    <integer name="config_deviceLightCapabilities">480</integer>
 </resources>
