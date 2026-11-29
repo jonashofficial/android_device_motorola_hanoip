@@ -43,6 +43,10 @@ inline bool WriteToFile(const std::string& path, T content) {
     return ::android::base::WriteStringToFile(std::to_string(content), path);
 }
 
+inline bool WriteToFile(const std::string& path, const char* content) {
+    return ::android::base::WriteStringToFile(content, path);
+}
+
 inline bool WriteToFile(const std::string& path, const std::string& content) {
     return ::android::base::WriteStringToFile(content, path);
 }

@@ -63,4 +63,7 @@
          LIGHTS_ADJUSTABLE_BATTERY_LED_BRIGHTNESS (128) |
          LIGHTS_BREATHING_LED (256) = 480 -->
     <integer name="config_deviceLightCapabilities">480</integer>
+
+    <!-- Do not run FingerprintInternalCleanup before setActiveGroup on HIDL FPC1020 -->
+    <bool name="config_cleanupUnusedFingerprints">false</bool>
 </resources>
