@@ -182,6 +182,10 @@ vendor/lib64/libsnsapi.so
 vendor/lib64/libsnsdiaglog.so
 vendor/lib64/libswregistrationalgo.so
 vendor/lib64/libvidhance.so
+vendor/lib64/libvidhance_stabilizer.so
+vendor/lib64/libvidhance_face_stabilizer.so
+vendor/lib64/libvidhance_dmbr.so
+vendor/lib64/libc++_vidhance.so
 
 # Camera (Arcsoft)
 vendor/etc/camera/aec_golden_depth.bin

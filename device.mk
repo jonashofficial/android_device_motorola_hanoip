@@ -185,14 +185,12 @@ PRODUCT_PACKAGES_REMOVE += \
 
 # Moto Camera Framework & Permissions
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/prebuilt/framework/com.motorola.frameworks.core.addon.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.frameworks.core.addon.jar \
     $(LOCAL_PATH)/prebuilt/framework/com.motorola.motosignature.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/com.motorola.motosignature.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-checkin.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-checkin.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-core_services.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-core_services.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto-settings.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto-settings.jar \
     $(LOCAL_PATH)/prebuilt/framework/moto.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/moto.jar \
     $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.camera5.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.camera5.xml \
-    $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.frameworks.core.addon.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.frameworks.core.addon.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/com.motorola.motosignature.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.motosignature.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/moto-checkin.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/moto-checkin.xml \
     $(LOCAL_PATH)/prebuilt/etc/permissions/moto-core_services.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/moto-core_services.xml \
