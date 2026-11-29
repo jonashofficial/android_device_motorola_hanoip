@@ -92,6 +92,7 @@
       "Path": "/sys/class/kgsl/kgsl-3d0/idle_timer",
       "Values": [
         "160",
+        "80",
         "64"
       ],
       "ResetOnInit": true
@@ -178,8 +179,7 @@
       "Name": "ForegroundCpuset",
       "Path": "/dev/cpuset/foreground/cpus",
       "Values": [
-        "0-5",
-        "0-5,7"
+        "0-7"
       ],
       "ResetOnInit": true
     },
@@ -196,8 +196,19 @@
       "Name": "TopAppBoost",
       "Path": "/dev/stune/top-app/schedtune.boost",
       "Values": [
+        "30",
         "15",
-        "10"
+        "10",
+        "0"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "ForegroundBoost",
+      "Path": "/dev/stune/foreground/schedtune.boost",
+      "Values": [
+        "10",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -294,16 +305,16 @@
       "Value": "15"
     },
     {
-      "PowerHint": "LAUNCH",
-      "Node": "ForegroundCpuset",
-      "Duration": 800,
-      "Value": "0-5"
+      "PowerHint": "INTERACTION",
+      "Node": "ForegroundBoost",
+      "Duration": 120,
+      "Value": "10"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TopAppBoost",
       "Duration": 800,
-      "Value": "15"
+      "Value": "30"
     },
     {
       "PowerHint": "LAUNCH",
@@ -453,13 +464,13 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUIdleTimer",
       "Duration": 0,
-      "Value": "160"
+      "Value": "80"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1209600"
+      "Value": "806400"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",

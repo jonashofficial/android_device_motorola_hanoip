@@ -30,7 +30,7 @@ INFINITY_MAINTAINER := "JonashOfficial"
 
 # Whether Including Google Apps
 WITH_GAPPS := true
-PRODUCT_GMS_CLIENTID_BASE := android-motorola
+PRODUCT_GMS_CLIENTID_BASE := android-google
 
 TARGET_INIT_VENDOR_LIB := //device/motorola/hanoip/libinit:init_hanoip
 TARGET_RECOVERY_DEVICE_MODULES := init_hanoip
