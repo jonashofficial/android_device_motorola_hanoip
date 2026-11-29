@@ -1404,8 +1404,10 @@
     </path>
 
     <path name="speaker">
+        <ctl name="SEC_MI2S_RX Channels" value="Two" />
         <ctl name="RX_MACRO RX0 MUX" value="AIF1_PB" />
-        <ctl name="RX_CDC_DMA_RX_0 Channels" value="One" />
+        <ctl name="RX_MACRO RX1 MUX" value="AIF1_PB" />
+        <ctl name="RX_CDC_DMA_RX_0 Channels" value="Two" />
         <ctl name="RX INT0_1 MIX1 INP0" value="RX0" />
         <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
         <ctl name="EAR_RDAC Switch" value="1" />
@@ -1413,7 +1415,6 @@
         <ctl name="RX_EAR Mode" value="ON" />
         <ctl name="EAR PA GAIN" value="G_4P5_DB" />
         <ctl name="RX_RX0 Digital Volume" value="84" />
-        <ctl name="RX_Softclip Enable" value="1" />
         <ctl name="RX_COMP1 Switch" value="0" />
     </path>
 

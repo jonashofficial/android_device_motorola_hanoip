@@ -19,3 +19,4 @@ allow init mnt_product_file:dir mounton;
 
 # Wlan firmware
 allow init firmware_file:file mounton;
+allow init sysfs_aw882xx:file setattr;

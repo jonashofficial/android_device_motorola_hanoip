@@ -1,0 +1,10 @@
+on property:sys.boot_completed=1
+    chown system audio /sys/devices/platform/soc/888000.i2c/i2c-0/0-0034/reg
+    chmod 0660 /sys/devices/platform/soc/888000.i2c/i2c-0/0-0034/reg
+    start hanoip_stereo_d
+
+service hanoip_stereo_d /vendor/bin/hanoip_stereo_d
+    class late_start
+    user system
+    group audio
+    disabled

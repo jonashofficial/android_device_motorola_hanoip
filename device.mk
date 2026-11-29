@@ -517,3 +517,8 @@ PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Dual-speaker stereo curve & per-channel DSP
+PRODUCT_PACKAGES += \
+    hanoip_stereo_d \
+    HanoipStereo

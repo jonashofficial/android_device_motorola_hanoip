@@ -2,3 +2,5 @@ get_prop(system_app, vendor_persist_camera_prop);
 
 binder_call(system_app, storaged)
 binder_call(system_app, system_suspend)
+# Stereo speaker curve
+set_prop(system_app, system_hanoip_stereo_prop)

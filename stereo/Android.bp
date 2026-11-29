@@ -1,0 +1,27 @@
+cc_binary {
+    name: "hanoip_stereo_d",
+    vendor: true,
+    srcs: ["hanoip_stereo_d.c"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    init_rc: ["hanoip_stereo_d.rc"],
+}
+
+android_app {
+    name: "HanoipStereo",
+    srcs: ["HanoipStereo/src/**/*.java"],
+    manifest: "HanoipStereo/AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    optimize: {
+        enabled: false,
+    },
+}

@@ -1,0 +1,10 @@
+type hanoip_stereo_d, domain;
+type hanoip_stereo_d_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hanoip_stereo_d)
+
+allow hanoip_stereo_d audio_device:dir r_dir_perms;
+allow hanoip_stereo_d audio_device:chr_file rw_file_perms;
+allow hanoip_stereo_d sysfs_aw882xx:file rw_file_perms;
+
+get_prop(hanoip_stereo_d, system_hanoip_stereo_prop)
