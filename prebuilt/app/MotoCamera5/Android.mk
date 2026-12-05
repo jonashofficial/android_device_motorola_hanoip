@@ -8,6 +8,7 @@ LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_PRODUCT_MODULE := true
 LOCAL_PRIVILEGED_MODULE := true
 LOCAL_DEX_PREOPT := false
+LOCAL_ENFORCE_USES_LIBRARIES := false
 LOCAL_OVERRIDES_PACKAGES := Camera2 Aperture
 
 my_intermediates := $(call local-intermediates-dir)
