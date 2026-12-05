@@ -6,7 +6,7 @@ set_prop(vendor_init, vendor_persist_dpm_prop)
 set_prop(vendor_init, vendor_camera_prop)
 set_prop(vendor_init, vendor_time_service_prop)
 set_prop(vendor_init, vendor_fm_prop)
-allow vendor_init { proc_dirty proc proc_sched_lib_mask_cpuinfo }:file rw_file_perms;
+allow vendor_init { proc_dirty proc proc_sched_lib_mask_cpuinfo proc_watermark_scale_factor }:file rw_file_perms;
 allow vendor_init self:perf_event cpu;
 allow vendor_init system_file:file getattr;
 allow vendor_init sysfs_aw882xx:file setattr;

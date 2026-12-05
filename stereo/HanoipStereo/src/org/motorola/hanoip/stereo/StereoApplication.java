@@ -35,8 +35,6 @@ public class StereoApplication extends Application {
         mAudioManager = getSystemService(AudioManager.class);
         if (mAudioManager == null) return;
 
-        syncMusicVolume(mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
-
         IntentFilter filter = new IntentFilter();
         filter.addAction(ACTION_VOLUME_CHANGED);
         filter.addAction(AudioManager.ACTION_HEADSET_PLUG);
@@ -48,7 +46,8 @@ public class StereoApplication extends Application {
                     if (stream == AudioManager.STREAM_MUSIC) {
                         int vol = intent.getIntExtra(EXTRA_VOLUME_STREAM_VALUE,
                                 mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
-                        syncMusicVolume(vol);
+                        updateSpeakerDsp(vol);
+                        return;
                     }
                 }
                 updateSpeakerDsp();
@@ -75,10 +74,20 @@ public class StereoApplication extends Application {
 
     private void syncMusicVolume(int vol) {
         try {
-            SystemProperties.set(PROP_MUSIC_VOL, String.valueOf(vol));
+            String target = String.valueOf(vol);
+            if (!target.equals(SystemProperties.get(PROP_MUSIC_VOL, ""))) {
+                SystemProperties.set(PROP_MUSIC_VOL, target);
+            }
         } catch (Exception e) {
             Log.w(TAG, "Failed to set " + PROP_MUSIC_VOL, e);
         }
+    }
+
+    private boolean isInCallOrRingtone() {
+        int mode = mAudioManager.getMode();
+        return mode == AudioManager.MODE_IN_CALL
+                || mode == AudioManager.MODE_IN_COMMUNICATION
+                || mode == AudioManager.MODE_RINGTONE;
     }
 
     private boolean isExternalOutputConnected() {
@@ -105,10 +114,13 @@ public class StereoApplication extends Application {
         return false;
     }
 
-    private synchronized void updateSpeakerDsp() {
-        int mode = mAudioManager.getMode();
-        boolean inCall = (mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION);
-        boolean wantEnable = !inCall && !isExternalOutputConnected();
+    private void updateSpeakerDsp() {
+        updateSpeakerDsp(mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC));
+    }
+
+    private synchronized void updateSpeakerDsp(int streamMusicVol) {
+        boolean wantEnable = !isInCallOrRingtone() && !isExternalOutputConnected();
+        syncMusicVolume(wantEnable ? streamMusicVol : -1);
 
         if (wantEnable == mDspEnabled && (mDp != null || !wantEnable)) {
             return;

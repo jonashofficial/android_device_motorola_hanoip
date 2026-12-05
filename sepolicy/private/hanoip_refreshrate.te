@@ -1,0 +1,25 @@
+type hanoip_refreshrate, domain, coredomain;
+type hanoip_refreshrate_exec, system_file_type, exec_type, file_type;
+
+init_daemon_domain(hanoip_refreshrate)
+
+binder_use(hanoip_refreshrate)
+binder_call(hanoip_refreshrate, surfaceflinger)
+allow hanoip_refreshrate surfaceflinger_service:service_manager find;
+
+# Touchscreen /dev/input/event*
+allow hanoip_refreshrate input_device:dir r_dir_perms;
+allow hanoip_refreshrate input_device:chr_file r_file_perms;
+
+# Watch and read /data/system/users/0/settings_system.xml for user min/peak refresh rate
+allow hanoip_refreshrate system_data_root_file:dir search;
+allow hanoip_refreshrate system_data_file:dir { r_dir_perms watch };
+allow hanoip_refreshrate system_data_file:file r_file_perms;
+
+# Smart RR toggle & game state properties
+get_prop(hanoip_refreshrate, system_hanoip_stereo_prop)
+
+# Persistent zero-swap UI memory protection (cgroup v2 memory.low / memory.swap.max)
+allow hanoip_refreshrate cgroup_v2:dir r_dir_perms;
+allow hanoip_refreshrate cgroup_v2:file rw_file_perms;
+r_dir_file(hanoip_refreshrate, { surfaceflinger hal_graphics_composer_server platform_app priv_app system_app })

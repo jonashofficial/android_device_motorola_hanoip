@@ -119,10 +119,10 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 PRODUCT_PACKAGES += \
     android.hardware.audio@6.0-impl \
     android.hardware.audio.effect@6.0-impl \
-    android.hardware.audio.service \
+    android.hardware.audio.service.hanoip \
     android.hardware.soundtrigger@2.2-impl \
-    android.hardware.bluetooth.audio-impl \
-    audio.bluetooth.default \
+    android.hardware.bluetooth.audio-impl.hanoip \
+    audio.bluetooth.hanoip \
     audio.primary.sm6150 \
     audio.r_submix.default \
     audio.usb.default \
@@ -373,7 +373,8 @@ PRODUCT_PACKAGES += \
     libqti-perfd-client
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/perf/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+    $(LOCAL_PATH)/configs/perf/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
+    $(LOCAL_PATH)/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 # QCOM
 PRODUCT_COPY_FILES += \
@@ -522,3 +523,13 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_PACKAGES += \
     hanoip_stereo_d \
     HanoipStereo
+
+# AOT compile critical UI packages to native ARM64 speed profile
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Launcher3QuickStep \
+    Settings \
+    SystemUI
+
+# Smart event-driven refresh rate daemon
+PRODUCT_PACKAGES += \
+    hanoip_refreshrate

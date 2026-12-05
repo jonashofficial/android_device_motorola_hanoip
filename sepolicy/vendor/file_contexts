@@ -18,6 +18,7 @@
 
 # HAL Services
 /(vendor|system/vendor)/bin/hw/motorola\.hardware\.audio\.adspd@1\.0-service           u:object_r:hal_audio_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.hanoip          u:object_r:hal_audio_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.lights-service\.hanoip               u:object_r:hal_light_default_exec:s0
 
 # Vendor init scripts

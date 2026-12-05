@@ -16,6 +16,8 @@
 
 #define PROP_MUSIC_VOL "sys.audio.hanoip.music_vol"
 #define AW882XX_REG_PATH "/sys/devices/platform/soc/888000.i2c/i2c-0/0-0034/reg"
+#define RX0_UNITY_VOL 84
+#define EAR_PA_STOCK_GAIN 0 /* G_6_DB */
 
 /* v3.3 Sweet-Spot Dual-Speaker True Stereo Balance Curve (STREAM_MUSIC 0..15) */
 static const int rx0_curve[16] = {
@@ -55,6 +57,9 @@ static unsigned int id_ear_pa = 0;
 static unsigned int id_ear_rdac = 0;
 static unsigned int id_mi2s[24];
 static int num_mi2s = 0;
+static unsigned int id_voice[8];
+static int num_voice = 0;
+static int stereo_was_active = 0;
 static int last_aw_atten = -1;
 static pthread_mutex_t apply_lock = PTHREAD_MUTEX_INITIALIZER;
 
@@ -94,19 +99,43 @@ static int is_stereo_speaker_active(void) {
 
 static int read_music_vol(void) {
     int vol = property_get_int32(PROP_MUSIC_VOL, 7);
-    if (vol < 0) vol = 0;
+    if (vol < 0) return -1;
     if (vol > 15) vol = 15;
     return vol;
 }
 
+static int is_voice_call_active(int vol) {
+    if (vol < 0) return 1;
+    for (int i = 0; i < num_voice; i++) {
+        if (ctl_get(id_voice[i]) == 1) return 1;
+    }
+    return 0;
+}
+
 static void apply_curve(int force_aw) {
     pthread_mutex_lock(&apply_lock);
-    if (!is_stereo_speaker_active()) {
+    int vol = read_music_vol();
+    if (is_voice_call_active(vol) || !is_stereo_speaker_active()) {
+        /*
+         * Always restore unity 0 dB gain (84) outside active non-call
+         * dual-speaker media playback so handset calls never inherit
+         * low-volume media boost (libaudioroute cache skips unchanged writes).
+         */
+        if (ctl_get(id_rx0) != RX0_UNITY_VOL) {
+            ctl_set(id_rx0, RX0_UNITY_VOL);
+        }
+        if (stereo_was_active) {
+            if (id_ear_pa && ctl_get(id_ear_pa) != EAR_PA_STOCK_GAIN) {
+                ctl_set(id_ear_pa, EAR_PA_STOCK_GAIN);
+            }
+            aw_write_reg(0x0c, 0x0064);
+            stereo_was_active = 0;
+        }
         last_aw_atten = -1;
         pthread_mutex_unlock(&apply_lock);
         return;
     }
-    int vol = read_music_vol();
+
     int target_rx0 = rx0_curve[vol];
     int target_pa = ear_pa_curve[vol];
     int target_aw = aw_atten_curve[vol];
@@ -124,6 +153,7 @@ static void apply_curve(int force_aw) {
             last_aw_atten = target_aw;
         }
     }
+    stereo_was_active = 1;
     pthread_mutex_unlock(&apply_lock);
 }
 
@@ -175,6 +205,8 @@ int main(void) {
             id_ear_rdac = pids[i].numid;
         } else if (strncmp(name, "SEC_MI2S_RX Audio Mixer MultiMedia", 34) == 0 && num_mi2s < 24) {
             id_mi2s[num_mi2s++] = pids[i].numid;
+        } else if (strncmp(name, "RX_CDC_DMA_RX_0_Voice Mixer", 27) == 0 && num_voice < 8) {
+            id_voice[num_voice++] = pids[i].numid;
         }
     }
     free(pids);
@@ -186,7 +218,8 @@ int main(void) {
 
     int sub = 1;
     ioctl(alsa_fd, SNDRV_CTL_IOCTL_SUBSCRIBE_EVENTS, &sub);
-    ALOGI("Started (rx0=%u, ear_pa=%u, ear=%u, mi2s=%d)", id_rx0, id_ear_pa, id_ear_rdac, num_mi2s);
+    ALOGI("Started (rx0=%u, ear_pa=%u, ear=%u, mi2s=%d, voice=%d)",
+          id_rx0, id_ear_pa, id_ear_rdac, num_mi2s, num_voice);
 
     pthread_t th;
     pthread_create(&th, NULL, prop_watcher_thread, NULL);

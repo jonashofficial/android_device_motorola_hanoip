@@ -6,3 +6,5 @@ ro.camera.res.fmq.       u:object_r:exported_default_prop:s0
 ro.hardware.chipname               u:object_r:exported_default_prop:s0
 # Stereo speaker curve
 sys.audio.hanoip.music_vol    u:object_r:system_hanoip_stereo_prop:s0
+persist.hanoip.smart_rr     u:object_r:system_hanoip_stereo_prop:s0
+sys.hanoip.game_active      u:object_r:system_hanoip_stereo_prop:s0

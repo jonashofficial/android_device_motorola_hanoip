@@ -1,0 +1,11 @@
+service hanoip_refreshrate /system_ext/bin/hanoip_refreshrate
+    class late_start
+    user system
+    group system input readproc
+    writepid /dev/cpuset/system-background/tasks
+
+on property:vendor.powerhal.state=GAME
+    setprop sys.hanoip.game_active 1
+
+on property:vendor.powerhal.state=
+    setprop sys.hanoip.game_active 0

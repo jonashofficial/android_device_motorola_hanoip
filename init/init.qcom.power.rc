@@ -18,26 +18,24 @@ on early-init
     # configure governor settings for little cluster
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor schedutil
     write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/up_rate_limit_us 500
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us 4000
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_freq 1248000
-    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/hispeed_load 85
+    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us 6000
+    write /sys/devices/system/cpu/cpu0/cpufreq/schedutil/iowait_boost_enable 0
 
     # configure governor settings for big cluster
     write /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor schedutil
-    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/up_rate_limit_us 1000
-    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/down_rate_limit_us 2500
-    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/hispeed_freq 1324800
-    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/hispeed_load 85
+    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/up_rate_limit_us 500
+    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/down_rate_limit_us 3000
+    write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/iowait_boost_enable 0
 
 on init
     # set default schedTune value for foreground/top-app (baseline 10, boosted to 15 by PowerHAL)
     write /dev/stune/foreground/schedtune.prefer_idle 1
-    write /dev/stune/top-app/schedtune.boost 10
+    write /dev/stune/top-app/schedtune.boost 0
     write /dev/stune/top-app/schedtune.prefer_idle 1
 
     # Boot time fs tuning
     write /sys/block/sda/queue/iostats 0
-    write /sys/block/sda/queue/scheduler cfq
+    write /sys/block/sda/queue/scheduler anxiety
     write /sys/block/sda/queue/iosched/slice_idle 0
     write /sys/block/sda/queue/read_ahead_kb 2048
     write /sys/block/sda/queue/nr_requests 256
@@ -90,7 +88,7 @@ on property:sys.boot_completed=1
     # Runtime fs tuning
     write /sys/block/sda/queue/read_ahead_kb 128
     write /sys/block/sda/queue/nr_requests 128
-    write /sys/block/sda/queue/iostats 1
+    write /sys/block/sda/queue/iostats 0
     write /sys/block/dm-0/queue/read_ahead_kb 128
     write /sys/block/dm-1/queue/read_ahead_kb 128
     write /sys/block/dm-2/queue/read_ahead_kb 128
@@ -106,14 +104,14 @@ on property:sys.boot_completed=1
 
     # Back to default VM settings
     write /proc/sys/vm/dirty_expire_centisecs 3000
-    write /proc/sys/vm/dirty_background_ratio 10
+    write /proc/sys/vm/dirty_background_ratio 5
 
     # Setup runtime cpusets
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/background/cpus 4-5
     write /dev/cpuset/system-background/cpus 2-5
-    write /dev/cpuset/restricted/cpus 2-5
+    write /dev/cpuset/restricted/cpus 0-7
 
     # Setup runtime blkio
     # value for group_idle is us
@@ -123,18 +121,18 @@ on property:sys.boot_completed=1
     write /dev/blkio/background/blkio.group_idle 0
 
     # Enable EAS
-    write /proc/sys/kernel/sched_downmigrate_boosted 45
-    write /proc/sys/kernel/sched_upmigrate_boosted 55
-    write /proc/sys/kernel/sched_upmigrate 75
-    write /proc/sys/kernel/sched_downmigrate 60
+    write /proc/sys/kernel/sched_downmigrate_boosted 35
+    write /proc/sys/kernel/sched_upmigrate_boosted 45
+    write /proc/sys/kernel/sched_upmigrate 70
+    write /proc/sys/kernel/sched_downmigrate 55
     write /proc/sys/kernel/sched_energy_aware 1
 
 on property:vendor.setup.power=1
     # Enable EAS
-    write /proc/sys/kernel/sched_downmigrate_boosted 45
-    write /proc/sys/kernel/sched_upmigrate_boosted 55
-    write /proc/sys/kernel/sched_upmigrate 75
-    write /proc/sys/kernel/sched_downmigrate 60
+    write /proc/sys/kernel/sched_downmigrate_boosted 35
+    write /proc/sys/kernel/sched_upmigrate_boosted 45
+    write /proc/sys/kernel/sched_upmigrate 70
+    write /proc/sys/kernel/sched_downmigrate 55
     write /proc/sys/kernel/sched_energy_aware 1
 
     # Enable bus-dcvs
@@ -222,7 +220,7 @@ on property:vendor.setup.power=1
 
     # Enable idle state listener
     write /sys/class/drm/card0/device/idle_encoder_mask 1
-    write /sys/class/drm/card0/device/idle_timeout_ms 100
+    write /sys/class/drm/card0/device/idle_timeout_ms 64
 
     chown system system /sys/class/devfreq/soc:qcom,l3-cdsp/userspace/set_freq
 
@@ -239,14 +237,21 @@ on boot
 on property:sys.boot_completed=1
     write /sys/module/printk/parameters/console_suspend Y
 
-    # Balanced smoothness / battery UCLAMP & CPU boost profile
-    write /proc/sys/kernel/sched_util_clamp_min_rt_default 128
+    # Balanced smoothness / battery UCLAMP, CPU boost & VM headroom profile
+    write /proc/sys/kernel/sched_util_clamp_min_rt_default 48
     write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
-    write /dev/cpuctl/top-app/cpu.uclamp.min 10
-    write /dev/cpuctl/foreground/cpu.uclamp.min 8
+    write /dev/cpuctl/top-app/cpu.uclamp.min 0
+    write /dev/cpuctl/foreground/cpu.uclamp.min 0
     write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/background/cpu.uclamp.max 40
     write /dev/cpuctl/system-background/cpu.uclamp.max 50
     write /dev/cpuctl/dex2oat/cpu.uclamp.max 60
-    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1324800 6:0"
-    write /sys/module/cpu_boost/parameters/input_boost_ms 60
+    write /sys/module/cpu_boost/parameters/input_boost_freq "0:1248000 6:1094400"
+    write /sys/module/cpu_boost/parameters/input_boost_ms 45
+    write /proc/sys/vm/swappiness 40
+    write /proc/sys/vm/vfs_cache_pressure 80
+    write /proc/sys/vm/watermark_scale_factor 80
+    setprop sys.sysctl.extra_free_kbytes 65536
+    write /proc/sys/vm/extra_free_kbytes 65536
+    write /proc/sys/vm/dirty_ratio 15
+    write /proc/sys/vm/dirty_background_ratio 5

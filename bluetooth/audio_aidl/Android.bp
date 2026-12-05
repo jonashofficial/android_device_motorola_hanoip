@@ -1,0 +1,62 @@
+// Device override for Bluetooth Audio AIDL impl & audio HAL service with low-latency A2DP DataMQ
+
+cc_library_shared {
+    name: "android.hardware.bluetooth.audio-impl.hanoip",
+    vendor: true,
+    vintf_fragments: ["bluetooth_audio.hanoip.xml"],
+    defaults: [
+        "aconfig_lib_cc_static_link.defaults",
+        "latest_android_hardware_bluetooth_audio_ndk_shared",
+    ],
+    srcs: [
+        "BluetoothAudioProvider.cpp",
+        "BluetoothAudioProviderFactory.cpp",
+        "A2dpOffloadAudioProvider.cpp",
+        "A2dpSoftwareAudioProvider.cpp",
+        "HearingAidAudioProvider.cpp",
+        "HfpOffloadAudioProvider.cpp",
+        "HfpSoftwareAudioProvider.cpp",
+        "LeAudioOffloadAudioProvider.cpp",
+        "LeAudioSoftwareAudioProvider.cpp",
+        "service.cpp",
+    ],
+    export_include_dirs: ["."],
+    header_libs: ["libhardware_headers"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "liblog",
+        "libbluetooth_audio_session_aidl",
+        "server_configurable_flags",
+    ],
+    static_libs: [
+        "btaudiohal_flags_c_lib",
+    ],
+}
+
+cc_binary {
+    name: "android.hardware.audio.service.hanoip",
+    overrides: ["android.hardware.audio.service"],
+    init_rc: ["android.hardware.audio.service.hanoip.rc"],
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "prefer32",
+    srcs: ["service_audio_hal.cpp"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    shared_libs: [
+        "libcutils",
+        "libbinder",
+        "libbinder_ndk",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "libhardware",
+    ],
+    required: ["android.hardware.bluetooth.audio-impl.hanoip"],
+}
