@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="lunaris_device_message">Motorola Moto G60</string>
+    <string name="lunaris_processor_code_message">Snapdragon® 732G</string>
+    <string name="lunaris_battery_type_message">6000 mAh</string>
+    <string name="lunaris_screen_message">6.8" IPS LCD 120Hz</string>
+</resources>

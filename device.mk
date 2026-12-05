@@ -41,8 +41,7 @@ PRODUCT_PACKAGES += \
     NotchBarKiller \
     SettingsResHanoip \
     SystemUIResHanoip \
-    TelephonyResHanoip \
-    UpdaterResHanoip
+    TelephonyResHanoip
 
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
@@ -241,6 +240,10 @@ PRODUCT_PACKAGES += \
     hwcomposer.qcom \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.memtrack-service
+
+# SurfaceFlinger refresh rate categories
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 # DRM
 PRODUCT_PACKAGES += \

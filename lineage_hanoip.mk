@@ -23,20 +23,29 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 $(call inherit-product, device/motorola/hanoip/device.mk)
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Maintainer name
-INFINITY_MAINTAINER := "JonashOfficial"
-
-# Whether Including Google Apps
-WITH_GAPPS := true
+# Lunaris flags
+WITH_GMS := true
+WITH_PIXEL_LAUNCHER := false
+USE_REALITY_ENGINE := true
+SURFACE_FLINGER_BOOST := true
+TARGET_OPTIMIZED_DEXOPT := true
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
+# Optional GMS toggles:
+# WITH_GMS_COMMS_SUITE := false
+# TARGET_USE_MAPS := true
+# TARGET_USE_FILES := true
+# TARGET_USE_GPHOTOS := false
+# TARGET_USE_WALLPAPERS := false
 PRODUCT_GMS_CLIENTID_BASE := android-google
 
 TARGET_INIT_VENDOR_LIB := //device/motorola/hanoip/libinit:init_hanoip
 TARGET_RECOVERY_DEVICE_MODULES := init_hanoip
 
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := infinity_hanoip
+PRODUCT_NAME := lineage_hanoip
 PRODUCT_DEVICE := hanoip
 PRODUCT_BRAND := motorola
 PRODUCT_MODEL := moto g(60)

@@ -23,3 +23,6 @@ media.stagefright.thumbnail.prefer_hw_codecs=true
 
 # eBPF
 ro.bpf.kver_override=5.10.239
+
+# Lunaris
+ro.lunaris.maintainer=JonashOfficial
