@@ -288,55 +288,55 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "1248000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "1708800"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "GPUMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "3"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBWMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "4577"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "LLCCBWMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "1720"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "L3LittleClusterMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "768000000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "L3BigClusterMinFreq",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "768000000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "TopAppBoost",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "20"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "ForegroundBoost",
-      "Duration": 0,
+      "Duration": 150,
       "Value": "15"
     },
     {
@@ -612,7 +612,7 @@
       "PID_Du": 0.0,
       "UclampMin_On": true,
       "UclampMin_Init": 0,
-      "UclampMin_LoadUp": 440,
+      "UclampMin_LoadUp": 500,
       "UclampMin_LoadReset": 280,
       "UclampMin_High": 580,
       "UclampMin_Low": 0,
